@@ -1,0 +1,77 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f9f9f9;
+  margin: 0;
+  padding: 0;
+}
+
+h2 {
+  margin: 15px;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 12px;
+  padding: 10px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  width: 100%;
+  aspect-ratio: 3/4; /* bikin ukuran proporsional */
+  perspective: 1000px;
+  position: relative;
+  cursor: pointer;
+}
+
+.card div {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  font-size: clamp(1.2rem, 5vw, 2.5rem); /* ukuran font adaptif */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.5s;
+}
+
+.front {
+  background: #333;
+  color: white;
+}
+
+.back {
+  background: white;
+  border: 2px solid #333;
+  transform: rotateY(180deg);
+}
+
+.card.flipped .front {
+  transform: rotateY(180deg);
+}
+
+.card.flipped .back {
+  transform: rotateY(0deg);
+}
+
+/* 🌐 Breakpoints */
+@media (max-width: 768px) {
+  .game-board {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-board {
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+    gap: 6px;
+  }
+}
